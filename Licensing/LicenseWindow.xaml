@@ -1,0 +1,133 @@
+<Window x:Class="AppMover.Licensing.LicenseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AppMover - License Activation"
+        Width="480" Height="340"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{DynamicResource Background.Darkest}">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Themes/SteamTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Activate AppMover"
+                   FontSize="20" FontWeight="SemiBold"
+                   Foreground="{DynamicResource Text.Primary}"/>
+
+        <TextBlock Grid.Row="2" x:Name="TxtStatus"
+                   TextWrapping="Wrap"
+                   FontSize="13"
+                   Foreground="{DynamicResource Text.Secondary}"/>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0" x:Name="TxtLicenseKey"
+                     FontSize="14" Padding="8,6"
+                     MaxLength="29"
+                     Background="{DynamicResource Background.Dark}"
+                     Foreground="{DynamicResource Text.Primary}"
+                     BorderBrush="{DynamicResource Border}"
+                     VerticalContentAlignment="Center">
+                <TextBox.Style>
+                    <Style TargetType="TextBox">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TextBox">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="1" CornerRadius="4">
+                                        <ScrollViewer x:Name="PART_ContentHost" Margin="2,0"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+
+            <Button Grid.Column="2" x:Name="BtnActivate"
+                    Content="Activate" Width="100" Height="34"
+                    FontSize="13" FontWeight="SemiBold"
+                    Click="BtnActivate_Click"
+                    Background="{DynamicResource Accent}"
+                    Foreground="White" BorderThickness="0"
+                    Cursor="Hand">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4" Padding="12,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+
+        <TextBlock Grid.Row="6" x:Name="TxtError"
+                   TextWrapping="Wrap" FontSize="12"
+                   Foreground="#FFFF5555" Visibility="Collapsed"/>
+
+        <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtnContinueTrial" Content="Continue Trial"
+                    Margin="0,0,12,0" Padding="12,6"
+                    FontSize="12" Click="BtnContinueTrial_Click"
+                    Background="Transparent"
+                    Foreground="{DynamicResource Text.Secondary}"
+                    BorderBrush="{DynamicResource Border}" BorderThickness="1"
+                    Cursor="Hand">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4" Padding="12,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Button x:Name="BtnClose" Content="Exit"
+                    Padding="12,6" FontSize="12"
+                    Click="BtnClose_Click"
+                    Background="Transparent"
+                    Foreground="{DynamicResource Text.Secondary}"
+                    BorderBrush="{DynamicResource Border}" BorderThickness="1"
+                    Cursor="Hand">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4" Padding="12,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
