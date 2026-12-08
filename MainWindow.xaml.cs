@@ -309,14 +309,6 @@ public partial class MainWindow : Window
     {
         if (_selectedApp is null || _selectedDrive is null) return;
 
-        if (!Licensing.LicenseManager.Instance.CanMove())
-        {
-            var licWin = new Licensing.LicenseWindow { Owner = this };
-            var licResult = licWin.ShowDialog();
-            if (licResult != true || (!licWin.Activated && !licWin.ContinueTrial))
-                return;
-        }
-
         var destPath = TxtDestPath.Text.Trim();
         if (string.IsNullOrWhiteSpace(destPath)) return;
 
@@ -354,8 +346,6 @@ public partial class MainWindow : Window
             ShowDetail(_selectedApp);
             _appsView?.Refresh();
             SetStatus($"Moved {_selectedApp.DisplayName}  →  {destPath}");
-
-            Licensing.LicenseManager.Instance.RecordMove();
         }
     }
 

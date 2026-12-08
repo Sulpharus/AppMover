@@ -2,7 +2,6 @@ using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using AppMover.Helpers;
-using AppMover.Licensing;
 
 namespace AppMover;
 
@@ -11,6 +10,8 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // Explicit until the main window is up: a message box or the intro closing must not end the app early.
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         // Catch unhandled exceptions on the UI thread
         DispatcherUnhandledException += (_, ex) =>
@@ -27,6 +28,15 @@ public partial class App : Application
             if (ex.ExceptionObject is Exception err) LogCrash(err);
         };
 
+        // Debug aid: --splash-frames <dir> renders the intro every 0.1 s to PNGs and exits (no admin rights needed).
+        int fi = Array.FindIndex(e.Args, a => a.Equals("--splash-frames", StringComparison.OrdinalIgnoreCase));
+        if (fi >= 0 && fi + 1 < e.Args.Length)
+        {
+            Branding.SplashWindow.FramesDir = e.Args[fi + 1];
+            new Branding.SplashWindow(new Branding.AppMoverLogo()).Show();
+            return;
+        }
+
         // Require administrator — manifest also requests it, this is a belt-and-suspenders check.
         if (!PrivilegeHelper.IsElevated())
         {
@@ -37,25 +47,7 @@ public partial class App : Application
             return;
         }
 
-        LicenseManager.Instance.Initialize();
-
-        var status = LicenseManager.Instance.GetStatus();
-        if (status == LicenseStatus.TrialExpired || status == LicenseStatus.Expired)
-        {
-            var licWin = new LicenseWindow();
-            var result = licWin.ShowDialog();
-            if (result != true)
-            {
-                Shutdown(0);
-                return;
-            }
-        }
-
-        if (LicenseManager.Instance.State.IsActivated)
-            _ = LicenseManager.Instance.ValidateOnlineAsync();
-
         // Intro animation, then the main window (--nosplash skips it). The splash must not count as the main window.
-        ShutdownMode = ShutdownMode.OnExplicitShutdown;
         Branding.SplashWindow.Run(new Branding.AppMoverLogo(), () =>
         {
             var main = new MainWindow();

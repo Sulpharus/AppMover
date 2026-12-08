@@ -18,14 +18,14 @@ It's a single self-contained file; no .NET runtime needed.
 App Mover asks for administrator rights when it starts: moving programs out of Program Files, creating junctions
 and patching machine-wide registry entries all need them.
 
-## Licence
+## Free
 
-App Mover is commercial software: the first 3 moves are free, after that it needs a licence key (validated with
-Lemon Squeezy). The source is public so you can see exactly what it changes on your PC.
+App Mover is freeware: no licence key, no move limit, no account and no online checks. The source is public so you
+can see exactly what it changes on your PC.
 
 ## Good to know
 
-- The move history is kept in `%APPDATA%\AppMover\history.json`; licence state in `%LOCALAPPDATA%\AppMover`.
+- The move history is kept in `%APPDATA%\AppMover\history.json`.
 - During a move the original folder is renamed to `<folder>_AppMover_backup_<date>` and removed once the move succeeds.
 - Close the program before moving it, and keep a backup of anything important: a move touches many system settings.
 - `--nosplash` skips the intro animation.
