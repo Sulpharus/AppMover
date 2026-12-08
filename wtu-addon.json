@@ -8,6 +8,7 @@
   "tags": ["move programs", "free up space", "admin"],
   "keywords": ["move program files to another drive", "free space on c drive", "relocate installed apps", "move games to another ssd"],
   "homepage": "https://github.com/Sulpharus/AppMover",
+  "iconUrl": "https://raw.githubusercontent.com/Sulpharus/AppMover/main/icon.png",
   "source": { "type": "github", "repo": "Sulpharus/AppMover", "assetPattern": "^AppMover\\.exe$" },
   "install": { "kind": "addon", "launch": "AppMover.exe", "runAsAdmin": true }
 }
