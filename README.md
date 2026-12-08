@@ -20,7 +20,7 @@ and patching machine-wide registry entries all need them.
 
 ## Free
 
-App Mover is freeware: no licence key, no move limit, no account and no online checks. The source is public so you
+App Mover is free: no licence key, no move limit, no account and no online checks. The source is public so you
 can see exactly what it changes on your PC.
 
 ## Good to know
@@ -36,3 +36,7 @@ can see exactly what it changes on your PC.
 dotnet publish AppMover.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true `
     -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish\release
 ```
+
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE): free to use, share and modify for personal, educational and other noncommercial purposes. Commercial use is not covered; ask for permission first.
